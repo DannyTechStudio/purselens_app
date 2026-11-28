@@ -235,13 +235,13 @@
                             </div>
                 
                             <div>
-                                <h2>Create Transaction</h2>
-                                <p>Record your income or expenses to keep your finances up to date.</p>
+                                <h2 class="modal-form-heading">Create Transaction</h2>
+                                <p class="modal-form-subheading">Record your income or expenses to keep your finances up to date.</p>
                             </div>
                         </div>
                 
                         <!-- Transaction Form -->
-                        <form id="transaction-form" class="transaction-form" action="/transactions/" method="POST">
+                        <form id="transaction-form" class="transaction-form" action="/transactions" method="POST">
                             
                             <!-- Transaction Type Selection -->
                             <fieldset class="transaction-type-fieldset">
@@ -250,22 +250,26 @@
                             
                                 <div class="transaction-type-overview">
                             
+                                    <!-- Transfer -->
+                                    <label class="transaction-type-option transfer-option" for="transaction-transfer">
+                                        <div class="transaction-type-content">
+                                            <h4>Transfer</h4>
+                                            <p>Money you transfered</p>
+                                        </div>
+                            
+                                        <input type="radio" name="type" id="transaction-transfer" value="transfer" required>
+                            
+                                    </label>
+
+
                                     <!-- Income -->
                                     <label class="transaction-type-option income-option" for="transaction-income">
                                         <div class="transaction-type-content">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up preview-icon">
-                                                <path d="m5 12 7-7 7 7" />
-                                                <path d="M12 19V5" />
-                                            </svg>
-    
-                                            <div>
-                                                <h4>Income</h4>
-                                                <p>Money you receive</p>
-                                            </div>
+                                            <h4>Income</h4>
+                                            <p>Money you receive</p>
                                         </div>
                             
-                                        <input type="radio" name="type" id="transaction-income" value="income" required>
+                                        <input type="radio" name="type" id="transaction-income" value="income">
                             
                                     </label>
                             
@@ -273,16 +277,8 @@
                                     <!-- Expenses -->
                                     <label class="transaction-type-option expense-option" for="transaction-expense">
                                         <div class="transaction-type-content">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down preview-icon">
-                                                <path d="M12 5v14" />
-                                                <path d="m19 12-7 7-7-7" />
-                                            </svg>
-    
-                                            <div>
-                                                <h4>Expenses</h4>
-                                                <p>Money you spend</p>
-                                            </div>
+                                            <h4>Expenses</h4>
+                                            <p>Money you spend</p>
                                         </div>
                             
                                         <input type="radio" name="type" id="transaction-expense" value="expense">
@@ -357,6 +353,9 @@
                                             
                                             <!-- Users' categories will be fetched here -->
                                             <option value="" selected disabled>Select a category</option>
+
+                                            <!-- For instance -->
+                                            <!-- <option value="f4d24e4e-8f95-4496-9c64-81eae732d2ed">Food & Grocery</option> -->
                                         </select>
                 
                                     </div>
@@ -540,9 +539,32 @@
                             </p>
                 
                 
-                            <!-- Income and Expenses -->
+                            <!-- Transfer, Income and Expenses -->
                             <div class="type-card-grid">
                 
+                                <div class="type-card transfer-type">
+                
+                                    <div class="type-card-heading">
+                
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right-left preview-icon">
+                                            <path d="m16 3 4 4-4 4" />
+                                            <path d="M20 7H4" />
+                                            <path d="m8 21-4-4 4-4" />
+                                            <path d="M4 17h16" />
+                                        </svg>
+                
+                                        <h4>Transfer</h4>
+                
+                                    </div>
+                
+                                    <p>
+                                        Money you transfer from one account to another.
+                                    </p>
+                
+                                </div>
+
+
                                 <div class="type-card income-type">
                 
                                     <div class="type-card-heading">
@@ -632,7 +654,7 @@
                 
                                     <p>
                                         <strong>Transaction Type</strong> –
-                                        Specify whether money was received or spent.
+                                        Specify whether money was transfered, received or spent.
                                     </p>
                                 </li>
                 
@@ -846,6 +868,7 @@
     <script src="../../js/components/transaction-categories.js"></script>
     <script src="../../js/components/transaction-filters.js"></script>
     <script src="../../js/components/transaction-form-handler.js"></script>
+    <!-- <script src="../../js/components/transaction-editing.js"></script> -->
     <script src="../../js/components/word-limiter.js"></script>
     <script src="../../js/api/apiClient.js"></script>
     <script src="../../js/components/main.js"></script>
