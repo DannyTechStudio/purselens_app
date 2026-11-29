@@ -1,5 +1,7 @@
-document.addEventListener("DOMContentLoaded", async () => {
+document.addEventListener("DOMContentLoaded", () => {
     
+    let editingTransactionId = null;
+
     /*------------------------------------------------------------------
         RECURRING FIELDS DISPLAY HANDLING
     -------------------------------------------------------------------*/
@@ -40,20 +42,30 @@ document.addEventListener("DOMContentLoaded", async () => {
     /*------------------------------------------------------------------
         DOM ELEMENTS
     -------------------------------------------------------------------*/
+    
+    const modalFormHeading = document.querySelector(".modal-form-heading");
+    const modalFormSubHeading = document.querySelector(".modal-form-subheading");
     const form = document.getElementById("transaction-form");
     const transactionBtn = document.getElementById("transaction-btn");
     const transactionBtnText = document.getElementById("transaction-btn-text");
     const transactionModal = document.getElementById("transaction-modal-overlay");
     const loader = document.getElementById("loader");
     const msgDisplay = document.querySelector(".message-display");
-    
-    
+
+
+    document.addEventListener("transaction:edit", (event) => {
+
+        const transaction = event.detail.transaction;
+        openEditTransactionModal(transaction);
+    });
+
+
     /*------------------------------------------------------------------
         HANDLING FORM SUBMISSION
     -------------------------------------------------------------------*/
-    form.addEventListener("submit", async (event) => {
+    form.addEventListener("submit", async (e) => {
         
-        event.preventDefault();
+        e.preventDefault();
 
         clearError();
 
@@ -133,18 +145,50 @@ document.addEventListener("DOMContentLoaded", async () => {
         
         try {
 
-            const response = await apiPost(
-                form.getAttribute("action"),
-                transactionData
-            );
+            let response;
 
+            if (editingTransactionId) {
+
+                response = await apiPatch(
+                    `${form.getAttribute("action")}/${editingTransactionId}/`,
+                    transactionData
+                );
+                
+            } else {
+                
+                response = await apiPost(
+                    form.getAttribute("action"),
+                    transactionData
+                );
+            }
             
+
             //----------- Reset form fields
-            form.reset();
+            resetTransactionModal();
 
-            
+
             //----------- Restore recurring fields to their initial state
             toggleRecurringFields();
+
+
+            //-------- Close modal
+            transactionModal.style.display = "none";
+
+            document.body.classList.remove("modal-open");
+
+
+            // Reload transactions to reflect changes
+            window.loadTrans();
+            
+
+            //----------- Dispatch successful submission event
+            document.dispatchEvent(
+                new CustomEvent("transaction:saved", {
+                    detail: {
+                        transaction: response.data
+                    }
+                })
+            );
 
 
             //----------- Display success message
@@ -157,12 +201,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
             setTimeout(clearError, 3000);
-
-
-            //-------- Close modal
-            transactionModal.style.display = "none";
-
-            document.body.classList.remove("modal-open");
             
         } catch (error) {
             
@@ -180,6 +218,95 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
     /*------------------------------------
+        Editing Form Mode handler
+    -------------------------------------*/
+    function openEditTransactionModal(transaction) {
+
+        // Set editing mode
+        editingTransactionId = transaction.id;
+
+
+        // Update modal element texts
+        modalFormHeading.textContent = "Edit Transaction";
+
+        modalFormSubHeading.textContent =
+            "Update your transaction details to keep your records accurate.";
+
+        transactionBtnText.textContent = "Save Changes";
+
+
+        // Populate basic transaction fields.
+        document.getElementById("transaction-title-input").value = transaction.title;
+
+        document.getElementById("transaction-amount-input").value = transaction.amount;
+
+        document.getElementById("description-input").value = transaction.description || "";
+
+        document.getElementById("transaction-date-input").value = transaction.transaction_date;
+
+        // Populate transaction type.
+        const selectedType = form.querySelector(
+            `input[name="type"][value="${transaction.type}"]`
+        );
+
+        if (selectedType) {
+            selectedType.checked = true;
+        }
+
+        // Populate category.
+        document.getElementById("transaction-cat-select").value = transaction.category;
+
+        // Populate recurring fields.
+        recurringCheckbox.checked = transaction.is_recurring;
+
+        frequencyInput.value = transaction.frequency || "";
+
+        nextDueDateInput.value = transaction.next_due_date || "";
+
+        
+        // Update recurring fields visibility
+        toggleRecurringFields();
+
+
+        // Open Modal
+        transactionModal.style.display = "flex";
+
+        document.body.classList.add("modal-open");
+
+    }
+
+
+
+    /*------------------------------------
+        Form Reset handler
+    -------------------------------------*/
+    function resetTransactionModal() {
+
+        // Restore creation mode
+        editingTransactionId = null;
+
+        // Reset Form
+        form.reset();
+
+        // Restore modal headings.
+        modalFormHeading.textContent = "Create Transaction";
+
+        modalFormSubHeading.textContent =
+            "Record your income or expenses to keep your finances up to date.";
+
+        transactionBtnText.textContent = "Create Transaction";
+
+        // Restore recurring fields.
+        toggleRecurringFields();
+
+        // Clear validation messages.
+        clearError();
+    }
+
+    window.resetModal = resetTransactionModal;
+
+
+    /*------------------------------------
         Error display handler
     -------------------------------------*/
     function showError(message) {
@@ -189,8 +316,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         msgDisplay.style.display = "flex";
 
         msgDisplay.classList.remove("succes");
-        msgDisplay.classList.add("error");
         
+        msgDisplay.classList.add("error");
     }
 
     /*------------------------------------
@@ -225,7 +352,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             
             loader.style.display = "none";
 
-            transactionBtnText.textContent = "Create Transaction";
+            transactionBtnText.textContent = editingTransactionId
+                ? "Save Changes"
+                : "Create Transaction";
 
         }
     }
