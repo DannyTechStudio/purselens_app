@@ -68,16 +68,19 @@ document.addEventListener('DOMContentLoaded', () => {
         transactionBtn.addEventListener('click', () => {
             transactionModal.style.display = 'flex';
             document.body.classList.add("modal-open");
+            window.resetModal();
         });
         
         transactionCloseModalBtn.addEventListener('click', () => {
             transactionModal.style.display = 'none';
             document.body.classList.remove("modal-open");
+            window.resetModal();
         });
         
         transactionCancelBtn.addEventListener('click', () => {
             transactionModal.style.display = 'none';
             document.body.classList.remove("modal-open");
+            window.resetModal();
         });
     };
     
