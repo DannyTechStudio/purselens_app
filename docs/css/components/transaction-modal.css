@@ -145,23 +145,6 @@ body.modal-open {
    TRANSACTION TYPE OVERVIEW
 ========================================= */
 
-.transaction-type-overview {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-}
-
-.transaction-type-option {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-
-    padding: 15px 18px;
-
-    border: 1px solid transparent;
-    border-radius: 15px;
-}
-
 .transaction-type-option h4 {
     margin: 0 0 5px;
     font-size: 17px;
@@ -170,6 +153,12 @@ body.modal-open {
 .transaction-type-option p {
     margin: 0;
     font-size: 13px;
+}
+
+.transfer-option {
+    color: #055190;
+    background: #e1ecf5;
+    border-color: #b8d8f3;
 }
 
 .income-option {
@@ -204,15 +193,15 @@ body.modal-open {
 
 .transaction-type-overview {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
 }
 
 .transaction-type-option {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     padding: 10px;
     border: 1.5px solid transparent;
     border-radius: 12px;
@@ -222,12 +211,12 @@ body.modal-open {
 
 .transaction-type-content {
     display: flex;
-    align-items: center;
-    gap: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
 }
 
 .transaction-type-content h4 {
-    margin: 0 0 5px;
     font-size: 16px;
 }
 
@@ -246,18 +235,30 @@ body.modal-open {
     accent-color: currentColor;
 }
 
+/* Transfer */
+.transfer-option {
+    color: var(--transfer-color);
+    background: transparent;
+    border-color: var(--transfer-border);
+}
+
 /* Income */
 .income-option {
     color: var(--on-track-color);
-    background: var(--on-track-bg);
+    background: transparent;
     border-color: var(--on-track-border);
 }
 
 /* Expenses */
 .expense-option {
     color: var(--exceeded-color);
-    background: var(--exceeded-bg);
+    background: transparent;
     border-color: var(--exceeded-border);
+}
+
+/* Transfer radio */
+.transfer-option input[type="radio"] {
+    accent-color: var(--transfer-color);
 }
 
 /* Income radio */
@@ -271,6 +272,13 @@ body.modal-open {
 }
 
 /* Selected states */
+.transfer-option:has(input:checked) {
+    color: var(--transfer-color);
+    border-color: var(--transfer-border);
+    background: var(--transfer-bg-2);
+    box-shadow: 0 0 0 2px rgba(22, 139, 69, 0.1);
+}
+
 .income-option:has(input:checked) {
     color: var(--on-track-color);
     border-color: var(--on-track-border);
@@ -704,6 +712,19 @@ body.modal-open {
 .type-card p {
     margin: 10px 0 0;
     font-size: 14px;
+}
+
+.transfer-type {
+    background: var(--transfer-bg-2);
+}
+
+.transfer-type h4 {
+    color: var(--transfer-color);
+}
+
+.transfer-type .type-card-heading svg {
+    padding: 5px;
+    background: var(--transfer-color);
 }
 
 .income-type {
