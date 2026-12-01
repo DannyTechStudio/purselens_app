@@ -1,15 +1,8 @@
 from rest_framework.pagination import PageNumberPagination
 
-class TransactionPagination(PageNumberPagination):
+
+class BasePagination(PageNumberPagination):
     page_size = 10
     page_query_param = "page"
+    max_page_size = 20
 
-
-class CategoryPagination(PageNumberPagination):
-    page_size = 10
-    page_query_param = "page"
-
-
-class BudgetPagination(PageNumberPagination):
-    page_size = 10
-    page_query_param = "page"
