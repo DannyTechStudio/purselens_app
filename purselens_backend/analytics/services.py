@@ -144,7 +144,20 @@ class AnalyticsService:
         return "on_track"
 
     @classmethod
-    def get_budget_overview(cls, expense_transactions, budgets):
+    def get_current_budgets_overview(cls, expense_transactions, budgets):
+        
+        today = timezone.localdate()
+        
+        start_date = today.replace(day=1)
+        last_day = monthrange(today.year, today.month)[1]
+        end_date = today.replace(day=last_day)
+        
+        period = {
+            "label": start_date.strftime("%B %Y"),
+            "start_date": start_date,
+            "end_date": end_date
+        }
+        
         if not budgets.exists():
             return {
                 "total_budget_amount": Decimal("0"),
@@ -154,17 +167,9 @@ class AnalyticsService:
                 "budgets_on_track": 0,
                 "budgets_at_risk": 0,
                 "budgets_exceeded": 0,
-                "period": None,
+                "period": period,
             }
             
-        first_budget = budgets.first()
-        
-        period = {
-            "label": first_budget.start_date.strftime("%B %Y"),
-            "start_date": first_budget.start_date,
-            "end_date": first_budget.end_date,
-        }
-        
         expense_map = cls._build_expense_map(expense_transactions)
         budget_map = cls._build_budget_map(budgets)
         
@@ -485,7 +490,7 @@ class AnalyticsService:
         # Extract specific calculations using helper methods
         summary = cls.get_financial_summary(income_transactions, expense_transactions)
         top_categories = list(cls.get_top_categories(expense_transactions, limit=5))
-        budget_overview = cls.get_budget_overview(expense_transactions, budgets)
+        budget_overview = cls.get_current_budgets_overview(expense_transactions, budgets)
         insights = cls.generate_insights(user, summary, budget_overview, top_categories)[:3]
 
         # Fetch independent services
@@ -615,21 +620,40 @@ class AnalyticsService:
         }
     
     @classmethod
-    def get_budget_performance(cls, user):
+    def get_budgets_performance(cls, user):
+        
         budgets = BudgetService.get_user_budgets(user)
-        expense_transactions = cls._get_current_period_expenses(user)
-        expense_map = cls._build_expense_map(expense_transactions)
+        
+        # expense_transactions = cls._get_current_period_expenses(user)
+        expense_transactions = cls._get_expense_transactions(user)
+        
+        # expense_map = cls._build_expense_map(expense_transactions)
         
         results = []
+        
         for budget in budgets:
-            spent = expense_map.get(budget.category.id, 0)
+            budget_expenses = expense_transactions.filter(
+                category_id=budget.category.id,
+                transaction_date__gte=budget.start_date,
+                transaction_date__lte=budget.end_date
+            )
+            
+            # spent = expense_map.get(budget.category.id, 0)
+            spent = budget_expenses.aggregate(
+                total=Sum("amount")
+            )["total"] or Decimal("0.00")
+            
             remaining = (budget.budget_amount - spent)
+            
             utilization = (
                 (spent / budget.budget_amount) * 100
                 if budget.budget_amount > 0 else 0
             )
             
-            status = cls._get_budget_status(spent, budget.budget_amount)
+            status = cls._get_budget_status(
+                spent, 
+                budget.budget_amount
+            )
                 
             results.append(
                 {
@@ -674,7 +698,7 @@ class AnalyticsService:
         
         summary = cls.get_financial_summary(income_transactions, expense_transactions)
         top_categories = list(cls.get_top_categories(expense_transactions, limit=5))
-        budget_overview = cls.get_budget_overview(expense_transactions, budgets)
+        budget_overview = cls.get_current_budgets_overview(expense_transactions, budgets)
 
         insights = cls.generate_insights(user, summary, budget_overview, top_categories)
         
