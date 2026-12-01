@@ -53,7 +53,7 @@ class InsightCardSerializer(serializers.Serializer):
     title = serializers.CharField()
     message = serializers.CharField()
     
-class AnalyticsOutputSerializer(serializers.Serializer):
+class AnalyticsSerializer(serializers.Serializer):
     user = UserSerializer()
     financial_overview = FinancialOverview()
     budgets_overview = BudgetOverviewFieldsSerializer()
