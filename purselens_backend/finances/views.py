@@ -16,7 +16,7 @@ from .serializers import (
     BudgetUpdateSerializer,
 )
 
-from .pagination import TransactionPagination, CategoryPagination, BudgetPagination
+from .pagination import BasePagination
 from .services import CategoryService, TransactionService, BudgetService
 from utils.response_helper_methods import success_response, error_response
 
@@ -45,7 +45,7 @@ class CategoryListCreateView(APIView):
         )
         
         # Instantiate the category pagination class
-        paginator = CategoryPagination()
+        paginator = BasePagination()
         
         # Paginate the queryset
         paginated_categories = paginator.paginate_queryset(
@@ -176,7 +176,7 @@ class TransactionListCreateView(APIView):
         )
         
         # Instantiate the transaction pagination class
-        paginator = TransactionPagination()
+        paginator = BasePagination()
         
         # Paginate the queryset
         paginated_transactions = paginator.paginate_queryset(
@@ -319,7 +319,7 @@ class BudgetListCreateView(APIView):
         )
         
         # Instantiate the budget pagination class
-        paginator = BudgetPagination()
+        paginator = BasePagination()
         
         # Paginate the queryset
         paginated_budgets = paginator.paginate_queryset(
