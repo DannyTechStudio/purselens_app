@@ -3,7 +3,7 @@ from rest_framework import permissions
 
 from .services import AnalyticsService
 from .serializers import (
-    AnalyticsOutputSerializer,
+    AnalyticsSerializer,
     MonthlySummaryItemSerializer,
     CategoryBreakdownSerializer,
     CashflowSerializer,
@@ -20,7 +20,7 @@ class DashboardAnalyticsView(APIView):
     def get(self, request):
         data = AnalyticsService.get_user_analytics_data(request.user)
         
-        serializer = AnalyticsOutputSerializer(instance=data)
+        serializer = AnalyticsSerializer(instance=data)
         
         return success_response(
             message= "Analytical data retrieved successfully.",
@@ -62,7 +62,7 @@ class BudgetPerformanceView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request):
-        data = AnalyticsService.get_budget_performance(request.user)
+        data = AnalyticsService.get_budgets_performance(request.user)
         
         paginator = BudgetOverviewPagination()
         
