@@ -624,10 +624,7 @@ class AnalyticsService:
         
         budgets = BudgetService.get_user_budgets(user)
         
-        # expense_transactions = cls._get_current_period_expenses(user)
         expense_transactions = cls._get_expense_transactions(user)
-        
-        # expense_map = cls._build_expense_map(expense_transactions)
         
         results = []
         
@@ -638,7 +635,6 @@ class AnalyticsService:
                 transaction_date__lte=budget.end_date
             )
             
-            # spent = expense_map.get(budget.category.id, 0)
             spent = budget_expenses.aggregate(
                 total=Sum("amount")
             )["total"] or Decimal("0.00")
