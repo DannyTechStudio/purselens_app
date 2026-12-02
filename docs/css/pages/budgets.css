@@ -178,7 +178,7 @@ body {
 #budget-table-msg-display {
     margin: 0;
     padding: 20px 16px;
-    font-size: 14px;
+    font-size: 16px;
     text-align: center;
     text-transform: none;
     cursor: default;
@@ -206,28 +206,28 @@ body {
 }
 
 .empty-budget-perf-state {
-    width: 35%;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0;
+    padding: 20px;
 }
 
 .empty-budget-perf-text {
     width: 100%;
     text-align: center;
-    padding: 0;
+    padding: 8px;
+    font-size: 16px;
     color: var(--text-muted);
+    border-radius: 5px;
 }
 
 .error-budget-perf-text {
-    width: 100%;
+    width: max-content;
     padding: 20px;
     text-align: center;
-    font-size: 15px;
+    font-size: 16px;
     color: var(--text-muted);
-    background-color: var(--surface-3);
-    border-radius: 10px;
 }
 
 .header-wrapper {
@@ -235,9 +235,9 @@ body {
 }
 
 .header-wrapper p {
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 500;
-    color: var(--text-muted);
+    color: var(--text-primary);
 }
 
 .header-section {
@@ -258,7 +258,7 @@ body {
     gap: 20px;
 }
 
-.budget-perf-card-wrapper-empty-state {
+.budget-perf-card-wrapper.empty-state {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -467,7 +467,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.5rem;
+    gap: 1rem;
     margin-top: 1rem;
 }
 
@@ -485,7 +485,8 @@ body {
 }
 
 .filter-block-header p {
-    color: var(--text-muted);
+    font-size: 16px;
+    color: var(--text-primary);
 }
 
 .filter-form {
