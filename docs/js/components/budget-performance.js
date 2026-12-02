@@ -76,6 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
         budgetPerfCardWrapper.innerHTML = "";
 
         if (!budgetPerformances || budgetPerformances.length === 0) {
+            
             budgetPerfCardWrapper.innerHTML = `
                 <div class="empty-budget-perf-state">
                     <p class="empty-budget-perf-text">
@@ -83,9 +84,23 @@ document.addEventListener("DOMContentLoaded", () => {
                     </p>
                 </div>
             `;
+
+            budgetPerfCardWrapper.classList.add("empty-state");
+
+            budgetPerfPagPrevBtn.style.disabled = true;
+            budgetPerfPagPrevBtn.style.cursor = budgetPerfPagPrevBtn.disabled
+            ? "not-allowed"
+            : "pointer";
+            
+            budgetPerfPagPrevBtn.style.disabled = true;
+            budgetPerfPagNextBtn.style.cursor = budgetPerfPagNextBtn.disabled
+                ? "not-allowed"
+                : "pointer";
+
             return;
         }
 
+        
         budgetPerformances.forEach(performance => {
             
             const budgetPerfCard = document.createElement("div");
@@ -323,7 +338,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 : "pointer";
             
         } catch (e) {
-            budgetPerfCardWrapper.classList.add("budget-perf-card-wrapper-empty-state");
+            budgetPerfCardWrapper.classList.add("empty-state");
             
             budgetPerfCardWrapper.innerHTML = `
                 <div class="empty-budget-perf-state">
