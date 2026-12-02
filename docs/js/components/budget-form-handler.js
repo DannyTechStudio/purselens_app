@@ -1,10 +1,13 @@
 document.addEventListener("DOMContentLoaded", () => {
     
+    let editingBudgetId = null;
+
     /*-----------------------------------------------------
         DOM ELEMENTS
     -----------------------------------------------------*/
-
-    const form = document.getElementById("budget-form");
+    const form = document.querySelector(".budget-form");
+    const modalFormHeading = document.querySelector(".budget-form-heading");
+    const modalFormSubHeading = document.querySelector(".budget-form-subheading");
     const budgetBtn = document.getElementById("add-budget-btn");
     const loader = document.getElementById("loader");
     const budgetBtnText = document.getElementById("budget-btn-text");
@@ -12,16 +15,21 @@ document.addEventListener("DOMContentLoaded", () => {
     const msgDisplay = document.querySelector(".message-display");
 
 
+    document.addEventListener("budget:edit", (event) => {
+
+        const budget = event.detail.budget;
+        openEditBudgetModal(budget);
+    });
+
+
     /*-----------------------------------------------------
-        DOM ELEMENTS
+        HANDLING FORM SUBMISSION
     -----------------------------------------------------*/
+    form.addEventListener("submit", async (e) => {
 
-    form.addEventListener("submit", async (event) => {
+        e.preventDefault();
 
-        event.preventDefault();
-
-        clearError
-        
+        clearError();
         
         const budgetTitle = document.getElementById("budget-title-input").value.trim();
         
@@ -70,37 +78,60 @@ document.addEventListener("DOMContentLoaded", () => {
         
         try {
 
-            const response = await apiPost(
-                form.getAttribute("action"),
-                budgetData
-            );
+            let response;
+
+            if (editingBudgetId) {
+
+                response = await apiPatch(
+                    `${form.getAttribute("action")}/${editingBudgetId}/`,
+                    budgetData
+                );
+
+            } else {
+
+                response = await apiPost(
+                    form.getAttribute("action"),
+                    budgetData
+                );
+            }
             
             
             //-------- Reset form fields
-            form.reset();
+            resetBudgetModal();
             
+
+            //-------- Close modal
+            budgetModal.style.display = "none";
             
+            document.body.classList.remove("modal-open");
+            
+
+            //-------- Reload budgets
+            window.loadBudgets();
+
+
+            document.dispatchEvent(
+                new CustomEvent("budget:saved", {
+                    detail: {
+                        budget: response.data
+                    }
+                })
+            );
+
+
             //-------- Display success message
             msgDisplay.textContent = response.message;
 
             msgDisplay.style.display = "flex";
             msgDisplay.classList.add("success");
 
-
             setTimeout(clearError, 3000);
-
-
-            //-------- Close modal
-            budgetModal.style.display = "none";
-
-            document.body.classList.remove("modal-open");
-            
             
         } catch (error) {
             
             showError(error.message);
 
-            setTimeout(clearError, 3000);
+            setTimeout(clearError, 5000);
 
         } finally {
 
@@ -114,13 +145,72 @@ document.addEventListener("DOMContentLoaded", () => {
             HELPER METHODS
     -----------------------------------------------------*/
 
+    //------------------ Form editing mode
+    function openEditBudgetModal(budget) {
+
+        // Update form element texts
+        editingBudgetId = budget.id;
+
+        modalFormHeading.textContent = "Edit Budget";
+
+        modalFormSubHeading.textContent =
+            "Update your budget details to keep track of your spending limits.";
+        
+        budgetBtnText.textContent = "Save Changes";
+
+        
+        // Populate budget fields
+        document.getElementById("budget-title-input").value = budget.title;
+        
+        document.getElementById("budget-category-select").value = budget.category;
+        
+        document.getElementById("budget-amount-input").value = budget.budget_amount;
+        
+        document.getElementById("budget-period-type-select").value = budget.period_type;
+        
+        document.getElementById("budget-start-date-input").value = budget.start_date;
+        
+        document.getElementById("budget-end-date-input").value = budget.end_date;
+
+
+        // Open modal
+        budgetModal.style.display = "flex";
+
+        document.body.classList.add("modal-open");
+
+    }
+
+
+    //------------------ Form Reset Handler
+    function resetBudgetModal() {
+
+        editingBudgetId = null;
+
+        form.reset();
+
+        modalFormHeading.textContent = "Add Budget";
+
+        modalFormSubHeading.textContent =
+            "Set spending limits, monitor your expenses and stay on track with your financial goals.";
+        
+        budgetBtnText.textContent = "Create Budget";
+
+        clearError();
+    }
+
+    window.resetBudgetModal = resetBudgetModal;
+
+
     //------------------- Error display handler
     function showError(message) {
 
         msgDisplay.textContent = message;
-        msgDisplay.style.display = "flex";
-        msgDisplay.classList.add("error");
         
+        msgDisplay.style.display = "flex";
+        
+        msgDisplay.classList.remove("success");
+        
+        msgDisplay.classList.add("error");
     }
 
 
@@ -128,7 +218,9 @@ document.addEventListener("DOMContentLoaded", () => {
     function clearError() {
         
         msgDisplay.textContent = "";
+        
         msgDisplay.style.display = "none";
+        
         msgDisplay.classList.remove("error");
     }
 
@@ -149,7 +241,9 @@ document.addEventListener("DOMContentLoaded", () => {
             
             loader.style.display = "none";
 
-            budgetBtnText.textContent = "Create Budget";
+            budgetBtnText.textContent = editingBudgetId
+                ? "Save Changes"
+                : "Create Budget";
         }
     }
 
