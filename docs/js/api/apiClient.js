@@ -84,7 +84,7 @@ async function apiRequest(endpoint, options = {}) {
     } catch (error) {
         
         throw new Error(
-            "Unable to connect to PurseLens server. Please check your internet connection."
+            "Unable to connect to PurseLens server. \nPlease check your internet connection."
         );
     }
 
