@@ -1,4 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
+    
+    const msgDisplay = document.querySelector(".message-display");
+    
     const cashflowPrevArrow = document.getElementById("left-arrow");
     const monthDisplay = document.getElementById("month-display");
     const cashflowNextArrow = document.getElementById("right-arrow");
@@ -115,20 +118,41 @@ document.addEventListener("DOMContentLoaded", () => {
             Render Cashflow Data
     --------------------------------------------------------------*/
     function renderCashflowData(data, index) {
-        const currentData = data[index];
+        const date = new Date();
+        const currentMonth = date.toLocaleString("en-US", { month: "long" });
 
-        monthDisplay.textContent = `${currentData.month}, ${currentData.year}`;
-        inflowValue.textContent = `$${currentData.inflow}`;
-        outflowValue.textContent = `$${currentData.outflow}`;
-        netflowValue.textContent = `$${currentData.net_flow}`;
+        if (!data || data.length === 0) {
 
-        // Update previous button state
-        cashflowPrevArrow.disabled = index === 0;
-        updateButtonState(cashflowPrevArrow);
-        
-        // Update next button state
-        cashflowNextArrow.disabled = index === data.length - 1;
-        updateButtonState(cashflowNextArrow);
+            monthDisplay.textContent = currentMonth;
+            
+            inflowValue.textContent = '$0.00';
+            outflowValue.textContent = '$0.00';
+            netflowValue.textContent = '$0.00';
+
+            cashflowNextArrow.disabled = true;
+            cashflowNextArrow.classList.add("disabled");
+            
+            cashflowPrevArrow.disabled = true;
+            cashflowPrevArrow.classList.add("disabled");
+
+        } else {
+
+            const currentData = data[index];
+            
+            monthDisplay.textContent = `${currentData.month}, ${currentData.year}`;
+            inflowValue.textContent = `$${currentData.inflow}` || '$0.00';
+            outflowValue.textContent = `$${currentData.outflow}` || '$0.00';
+            netflowValue.textContent = `$${currentData.net_flow}` || '$0.00';
+            
+            // Update previous button state
+            cashflowPrevArrow.disabled = index === 0;
+            updateButtonState(cashflowPrevArrow);
+            
+            // Update next button state
+            cashflowNextArrow.disabled = index === data.length - 1;
+            updateButtonState(cashflowNextArrow);
+            
+        }
     }
 
 
@@ -164,11 +188,36 @@ document.addEventListener("DOMContentLoaded", () => {
                     calculatePercentChange(cashflowData, dataIndex);
                 }
             });
+
+
+            msgDisplay.textContent = response.message;
+            msgDisplay.style.display = "flex";
+            msgDisplay.classList.add("success");
+
+            setTimeout(() => {
+                
+                msgDisplay.textContent = "";
+                msgDisplay.style.display = "none";
+                msgDisplay.classList.remove("success");
+
+            }, 3000);
             
             console.log(response.message);
             
         } catch (error) {
-           console.log(error.message);
+            console.log(error.message);
+            
+            msgDisplay.textContent = error.message;
+            msgDisplay.style.display = "flex";
+            msgDisplay.classList.add("error");
+
+            setTimeout(() => {
+                
+                msgDisplay.textContent = "";
+                msgDisplay.style.display = "none";
+                msgDisplay.classList.remove("error");
+
+            }, 3000);
         }
     }
     
