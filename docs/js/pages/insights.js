@@ -144,6 +144,8 @@ document.addEventListener("DOMContentLoaded", () => {
             insightWrapper.innerHTML = `
                 <p class="error-state">Oop! Something went wrong.<br> ${error.message}.</p>
             `;
+
+            insightWrapper.classList.add("error-state")
         }
     }
 
