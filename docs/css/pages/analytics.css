@@ -42,6 +42,29 @@ a {
     border: 0;
 }
 
+.message-display {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 0;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 9999;
+    transition: all 0.3s ease-in-out;
+}
+
+.message-display.success {
+    color: var(--text-contrast);
+    background-color: var(--success);
+}
+
+.message-display.error {
+    color: var(--bg);
+    background-color: var(--danger);
+}
+
 .dashboard-layout-wrapper {
     display: flex;
     min-height: 100vh;
@@ -123,7 +146,7 @@ a {
 
 .content-header-wrapper .header-wrapper p {
     line-height: 1.15;
-    color: var(--text-muted);
+    color: var(--text-primary);
 }
 
 .metrics-container {
@@ -350,7 +373,7 @@ a {
 .chart-header-wrapper p {
     font-size: 18px;
     line-height: 1.15;
-    color: var(--text-muted);
+    color: var(--text-primary);
 }
 
 .category-list {
@@ -395,6 +418,7 @@ a {
 
 .faded {
     color: var(--text-muted);
+    white-space: pre-line;
     background-color: transparent;
 }
 
@@ -483,7 +507,7 @@ a {
 }
 
 .insight-header p {
-    color: var(--text-muted);
+    color: var(--text-primary);
     line-height: 1.2;
     margin-top: 0.5rem;
 }
@@ -537,6 +561,13 @@ a {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
+}
+
+.insight-wrapper.error-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
 }
 
 .insight-card {
@@ -609,23 +640,24 @@ a {
 
 .faded {
     width: max-content;
-    padding: 20px;
+    padding: 10px;
     line-height: 1.2;
     font-size: 16px;
+    text-align: center;
     border-radius: 10px;
     color: var(--text-muted);
-    background-color: var(--faded-bg);
 }
 
 .error-state,
 .empty-insight-state {
     width: max-content;
-    padding: 20px;
+    padding: 10px;
     line-height: 1.2;
     font-size: 16px;
+    text-align: center;
+    white-space: pre-line;
     border-radius: 10px;
     color: var(--text-muted);
-    background-color: var(--faded-bg);
 }
 
 .empty-insight-state {
