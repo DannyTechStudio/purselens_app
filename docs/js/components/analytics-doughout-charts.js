@@ -131,7 +131,9 @@ document.addEventListener("DOMContentLoaded", () => {
             if (categoryBreakdowns.length === 0) {
 
                 categoryList.innerHTML = `
-                    <li class="faded">No spending data available for this period.</li>
+                    <li class="faded">
+                        No spending data available for this period.
+                    </li>
                 `;
                 return;
             }
