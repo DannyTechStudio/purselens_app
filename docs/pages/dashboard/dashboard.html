@@ -5,12 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Personal Finance Dashboard | Income, Expenses & Budget Overview | PurseLens</title>
     <link rel="stylesheet" href="../../css/pages/dashboard.css">
-    <link rel="stylesheet" href="../../css/components/transaction-table.css">
     <link rel="stylesheet" href="../../css/components/navbar.css">
+    <link rel="stylesheet" href="../../css/components/transaction-table.css">
     <link rel="stylesheet" href="../../css/components/transaction-modal.css">
     <link rel="stylesheet" href="../../css/components/category-modal.css">
     <link rel="stylesheet" href="../../css/components/budget-modal.css">
-    <!-- <link rel="stylesheet" href="../../css/components/modal.css"> -->
     <link rel="stylesheet" href="../../css/themes/light.css">
     <link rel="stylesheet" href="../../css/themes/dark.css">
     <link rel="shortcut icon" href="../../assets/images/PurseLens_logo.png" type="image/x-icon">
@@ -119,13 +118,14 @@
         </nav>
     </aside>
 
+
     <span class="message-display"></span>
+
 
     <!-----------------------------------------------------
             MAIN WORKSPACE
     ----------------------------------------------------->
     <div class="main-workspace-container">
-
 
         <header class="top-utility-bar">
 
@@ -213,7 +213,10 @@
                             <path d="m22 7-8.5 8.5-5-5L2 17" />
                         </svg>
                     </h3>
+                    
                     <div class="metric-value" id="total-income-value"></div>
+                    
+                    <span class="metric-subtext plain">Received Income</span>
                 </div>
             
                 <div class="metric-card expenses">
@@ -226,7 +229,10 @@
                             <path d="m22 17-8.5-8.5-5 5L2 7" />
                         </svg>
                     </h3>
+                    
                     <div class="metric-value" id="total-expenses-value"></div>
+                    
+                    <span class="metric-subtext" id="expense-percent"></span>
                 </div>
             
                 <div class="metric-card current-balance">
@@ -239,7 +245,10 @@
                             <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
                         </svg>
                     </h3>
+                    
                     <div class="metric-value" id="balance-value"></div>
+                    
+                    <span class="metric-subtext" id="remaining-percent"></span>
                 </div>
             </section>
 
@@ -250,28 +259,28 @@
                     <div class="card-header">
                         <div class="card-header-sub">
                             <h2 class="budget-heading">Budget Overview</h2>
-                            <span id="date-display" class="date-display"></span>
+                            <p id="date-display" class="date"></p>
                         </div>
-                        <p>Get a clear overview of your budget progress and spending habits.</p>
+                        <p class="budget-sub-text">Get a clear overview of your budget progress and spending habits.</p>
                     </div>
 
                     <div class="budget-metrics-wrapper">
                         <div class="budget-metrics-card">
                             <span class="card-title">Total Budget</span>
                             <h3 id="total-budget-value"></h3>
-                            <small>Planned spending</small>
+                            <span class="metric-subtext">Planned spending</span>
                         </div>
 
                         <div class="budget-metrics-card">
                             <span class="card-title">Total Spent</span>
                             <h3 id="total-spent-value"></h3>
-                            <small><span id="spent-percent"></span> of budget</small>
+                            <span class="metric-subtext" id="spent-percent"></span>
                         </div>
                         
                         <div class="budget-metrics-card">
                             <span class="card-title">Remaining</span>
                             <h3 id="remain-value"></h3>
-                            <small><span id="remain-percent"></span> available</small>
+                            <span class="metric-subtext" id="remain-percent"></span>
                         </div>
                     </div>
                             
@@ -317,7 +326,7 @@
                 <aside class="insights-feed-card" aria-labelledby="insights-heading">
                     <h2 class="insights-heading">Insights</h2>
             
-                    <div class="insight-container">
+                    <div class="insight-wrapper" id="insight-wrapper">
                         <!-- Fetched insights rendered here. -->
                     </div>
                     
@@ -404,8 +413,8 @@
                 <div class="transaction-modal">
             
                     <!-- Close Button -->
-                    <button type="button" title="Close and Continue" id="transaction-close-modal-btn" class="transaction-close-btn"
-                        aria-label="Close and Continue">
+                    <button type="button" title="Close & continue" id="transaction-close-modal-btn" class="transaction-close-btn"
+                        aria-label="Close & continue">
                         &times;
                     </button>
             
@@ -420,13 +429,14 @@
                             </div>
             
                             <div>
-                                <h2>Create Transaction</h2>
-                                <p>Record your income or expenses to keep your finances up to date.</p>
+                                <h2 class="modal-form-heading">Create Transaction</h2>
+                                <p class="modal-form-subheading">Record your income or expenses to keep your finances up to date.
+                                </p>
                             </div>
                         </div>
             
                         <!-- Transaction Form -->
-                        <form id="transaction-form" class="transaction-form" action="/api/transactions/" method="POST">
+                        <form id="transaction-form" class="transaction-form" action="/transactions" method="POST">
             
                             <!-- Transaction Type Selection -->
                             <fieldset class="transaction-type-fieldset">
@@ -435,23 +445,26 @@
             
                                 <div class="transaction-type-overview">
             
+                                    <!-- Transfer -->
+                                    <label class="transaction-type-option transfer-option" for="transaction-transfer">
+                                        <div class="transaction-type-content">
+                                            <h4>Transfer</h4>
+                                            <p>Money you transfered</p>
+                                        </div>
+            
+                                        <input type="radio" name="type" id="transaction-transfer" value="transfer" required>
+            
+                                    </label>
+            
+            
                                     <!-- Income -->
                                     <label class="transaction-type-option income-option" for="transaction-income">
                                         <div class="transaction-type-content">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                                stroke-linejoin="round" class="lucide lucide-arrow-up preview-icon">
-                                                <path d="m5 12 7-7 7 7" />
-                                                <path d="M12 19V5" />
-                                            </svg>
-            
-                                            <div>
-                                                <h4>Income</h4>
-                                                <p>Money you receive</p>
-                                            </div>
+                                            <h4>Income</h4>
+                                            <p>Money you receive</p>
                                         </div>
             
-                                        <input type="radio" name="type" id="transaction-income" value="income" required>
+                                        <input type="radio" name="type" id="transaction-income" value="income">
             
                                     </label>
             
@@ -459,17 +472,8 @@
                                     <!-- Expenses -->
                                     <label class="transaction-type-option expense-option" for="transaction-expense">
                                         <div class="transaction-type-content">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                                stroke-linejoin="round" class="lucide lucide-arrow-down preview-icon">
-                                                <path d="M12 5v14" />
-                                                <path d="m19 12-7 7-7-7" />
-                                            </svg>
-            
-                                            <div>
-                                                <h4>Expenses</h4>
-                                                <p>Money you spend</p>
-                                            </div>
+                                            <h4>Expenses</h4>
+                                            <p>Money you spend</p>
                                         </div>
             
                                         <input type="radio" name="type" id="transaction-expense" value="expense">
@@ -527,7 +531,7 @@
             
                                 <fieldset class="input-fieldset">
             
-                                    <label class="required" for="transaction-category-select">
+                                    <label class="required" for="transaction-cat-select">
                                         Category
                                     </label>
             
@@ -539,11 +543,14 @@
                                                 d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5z" />
                                         </svg>
             
-                                        <select type="text" name="category" id="transaction-category-select"
+                                        <select type="text" name="category" id="transaction-cat-select"
                                             placeholder="Select a category" required>
             
                                             <!-- Users' categories will be fetched here -->
                                             <option value="" selected disabled>Select a category</option>
+            
+                                            <!-- For instance -->
+                                            <!-- <option value="f4d24e4e-8f95-4496-9c64-81eae732d2ed">Food & Grocery</option> -->
                                         </select>
             
                                     </div>
@@ -569,8 +576,8 @@
                                 </div>
             
                                 <div class="description-counter-wrapper">
-                                    <small id="word-counter" aria-live="polite">
-                                        0/10 words
+                                    <small class="word-counter" aria-live="polite">
+                                        <!-- 0/10 words -->
                                     </small>
                                 </div>
             
@@ -705,8 +712,8 @@
             
             
                                 <button type="submit" id="transaction-btn" class="transaction-submit-btn">
-                                    <div class="loader"></div>
-                                    <span class="text-span">Create Transaction</span>
+                                    <div class="loader" id="loader"></div>
+                                    <span class="text-span" id="transaction-btn-text">Create Transaction</span>
                                 </button>
                             </fieldset>
             
@@ -730,8 +737,32 @@
                             </p>
             
             
-                            <!-- Income and Expenses -->
+                            <!-- Transfer, Income and Expenses -->
                             <div class="type-card-grid">
+            
+                                <div class="type-card transfer-type">
+            
+                                    <div class="type-card-heading">
+            
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" class="lucide lucide-arrow-right-left preview-icon">
+                                            <path d="m16 3 4 4-4 4" />
+                                            <path d="M20 7H4" />
+                                            <path d="m8 21-4-4 4-4" />
+                                            <path d="M4 17h16" />
+                                        </svg>
+            
+                                        <h4>Transfer</h4>
+            
+                                    </div>
+            
+                                    <p>
+                                        Money you transfer from one account to another.
+                                    </p>
+            
+                                </div>
+            
             
                                 <div class="type-card income-type">
             
@@ -789,7 +820,7 @@
                             <div class="info-section-heading">
             
                                 <div class="section-icon">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor"
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
                                         class="bi bi-info" viewBox="0 0 16 16">
                                         <path
                                             d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0" />
@@ -805,7 +836,7 @@
             
                                 <li>
             
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
                                         class="bi bi-check" viewBox="0 0 16 16">
                                         <path
                                             d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425z" />
@@ -820,7 +851,7 @@
             
                                 <li>
             
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
                                         class="bi bi-check" viewBox="0 0 16 16">
                                         <path
                                             d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425z" />
@@ -828,14 +859,14 @@
             
                                     <p>
                                         <strong>Transaction Type</strong> –
-                                        Specify whether money was received or spent.
+                                        Specify whether money was transfered, received or spent.
                                     </p>
                                 </li>
             
             
                                 <li>
             
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
                                         class="bi bi-check" viewBox="0 0 16 16">
                                         <path
                                             d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425z" />
@@ -850,7 +881,7 @@
             
                                 <li>
             
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
                                         class="bi bi-check" viewBox="0 0 16 16">
                                         <path
                                             d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425z" />
@@ -865,7 +896,7 @@
             
                                 <li>
             
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
                                         class="bi bi-check" viewBox="0 0 16 16">
                                         <path
                                             d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425z" />
@@ -950,7 +981,7 @@
             
                                 <li>
             
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
                                         class="bi bi-check" viewBox="0 0 16 16">
                                         <path
                                             d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425z" />
@@ -960,7 +991,7 @@
             
                                 <li>
             
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
                                         class="bi bi-check" viewBox="0 0 16 16">
                                         <path
                                             d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425z" />
@@ -970,7 +1001,7 @@
             
                                 <li>
             
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
                                         class="bi bi-check" viewBox="0 0 16 16">
                                         <path
                                             d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425z" />
@@ -980,7 +1011,7 @@
             
                                 <li>
             
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
                                         class="bi bi-check" viewBox="0 0 16 16">
                                         <path
                                             d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425z" />
@@ -1004,8 +1035,8 @@
                 <div class="budget-modal">
             
                     <!-- Close Button -->
-                    <button type="button" title="Close budget modal" id="budget-close-modal-btn" class="budget-close-btn"
-                        aria-label="Close budget modal">
+                    <button type="button" title="Close & continue" id="budget-close-modal-btn" class="budget-close-btn"
+                        aria-label="Close & continue">
                         &times;
                     </button>
             
@@ -1495,8 +1526,8 @@
                 <div class="category-modal">
             
                     <!-- Close Button -->
-                    <button type="button" title="Close category modal" id="category-close-modal-btn" class="category-close-btn"
-                        aria-label="Close category modal">
+                    <button type="button" title="Close & continue" id="category-close-modal-btn" class="category-close-btn"
+                        aria-label="Close & continue">
                         &times;
                     </button>
             
@@ -1524,7 +1555,7 @@
             
             
                         <!-- Category Form -->
-                        <form class="category-form" action="/api/category/" method="POST">
+                        <form class="category-form" id="category-form" action="/categories/" method="POST">
             
                             <!-- Category Name -->
                             <fieldset class="input-fieldset full-width">
@@ -1579,13 +1610,11 @@
                                             Select category type
                                         </option>
             
-                                        <option value="income">
-                                            Income
-                                        </option>
+                                        <option value="transfer">Transfer</option>
             
-                                        <option value="expense">
-                                            Expense
-                                        </option>
+                                        <option value="income">Income</option>
+            
+                                        <option value="expense">Expense</option>
             
                                     </select>
             
@@ -1609,14 +1638,14 @@
             
                                 <div class="input-wrapper">
             
-                                    <textarea name="short description" id="description-input"
+                                    <textarea name="short description" class="description-input"
                                         placeholder="Add more details about this category..."></textarea>
             
                                 </div>
             
                                 <div class="description-counter-wrapper">
-                                    <small id="word-counter" aria-live="polite">
-                                        0/10 words
+                                    <small class="word-counter" aria-live="polite">
+                                        <!-- 0/10 words -->
                                     </small>
                                 </div>
             
@@ -1631,8 +1660,8 @@
                                 </button>
             
                                 <button type="submit" id="add-category-btn" class="category-submit-btn">
-                                    <i class="fa-solid fa-plus"></i>
-                                    Create Category
+                                    <div class="loader" id="loader"></div>
+                                    <span class="text-span" id="category-btn-text">Create Category</span>
                                 </button>
             
                             </fieldset>
@@ -1680,6 +1709,37 @@
                             </div>
             
                             <div class="category-type-card-wrapper">
+                                <div class="category-type-card transfer-category-card">
+            
+                                    <div class="category-type-card-heading">
+            
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" class="lucide lucide-arrow-right-left preview-icon">
+                                            <path d="m16 3 4 4-4 4"></path>
+                                            <path d="M20 7H4"></path>
+                                            <path d="m8 21-4-4 4-4"></path>
+                                            <path d="M4 17h16"></path>
+                                        </svg>
+            
+            
+                                        <h4>Transfer Categories</h4>
+            
+                                    </div>
+            
+                                    <p>
+                                        Organise movements of money between your accounts,
+                                        wallets, and other financial sources.
+                                    </p>
+            
+                                    <div class="category-examples">
+                                        <span>Bank Transfer</span>
+                                        <span>Mobile Money</span>
+                                        <span>Saving Accounts</span>
+                                    </div>
+            
+                                </div>
+            
                                 <div class="category-type-card income-category-card">
             
                                     <div class="category-type-card-heading">
@@ -1709,7 +1769,6 @@
                                     </div>
             
                                 </div>
-            
             
                                 <div class="category-type-card expense-category-card">
             
@@ -1881,16 +1940,20 @@
             </div>
 
         </main>
+
     </div>
     
-    <script src="../../js/api/apiClient.js"></script>
-    <script src="../../js/pages/dashboard.js"></script>
-    <script src="../../js/components/dashboard-line-charts.js"></script>
-    <script src="../../js/components/main.js"></script>
-    <script src="../../js/components/transaction-filters.js"></script>
-    <script src="../../js/components/budget-form-handler.js"></script>
-    <script src="../../js/components/category-form-handler.js"></script>
-    <script src="../../js/components/word-limiter.js"></script>
+
+    <!-- <script type="module" src="../../js/api/apiClient.js"></script> -->
+    <script type="module" src="../../js/pages/dashboard.js"></script>
+    <script type="module" src="../../js/components/dashboard-line-charts.js"></script>
+    <script type="module" src="../../js/components/main.js"></script>
+    <script type="module" src="../../js/components/transaction-categories.js"></script>
+    <script type="module" src="../../js/components/transaction-form-handler.js"></script>
+    <script type="module" src="../../js/components/budget-form-handler.js"></script>
+    <script type="module" src="../../js/components/budget-categories.js"></script>
+    <script type="module" src="../../js/components/category-form-handler.js"></script>
+    <script type="module" src="../../js/components/word-limiter.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </body>
 </html>
