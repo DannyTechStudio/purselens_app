@@ -186,7 +186,8 @@ a {
 }
 
 .welcome-heading-wrapper p {
-    color: var(--text-muted);
+    font-size: 16px;
+    color: var(--text-primary);
 }
 
 .greetings-wrapper {
@@ -257,11 +258,16 @@ a {
 }
 
 .metric-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.3rem;
+    padding: 15px;
+    position: relative;
     background-color: var(--bg);
     border: 1px solid var(--border-2);
     border-radius: 12px;
-    padding: 20px;
-    position: relative;
     box-shadow: var(--shadow-sm);
 }
 
@@ -296,6 +302,15 @@ a {
 .metric-value {
     font-size: 2rem;
     font-weight: 800;
+}
+
+.metric-subtext {
+    font-size: 14px;
+    padding: 3px 10px;
+    border: none;
+    border-radius: 50px;
+    color: var(--links);
+    background-color: var(--surface);
 }
 
 .dashboard-middle-grid,
@@ -339,7 +354,7 @@ a {
     gap: 0.5rem;
 }
 
-.insight-container {
+.insight-wrapper {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -357,7 +372,7 @@ a {
     margin-top: 1rem;
 }
 
-.insight-block {
+.insight-card {
     width: 100%;
     padding: 10px 12px 10px 8px;
     display: flex;
@@ -367,32 +382,34 @@ a {
     border-radius: 12px;
 }
 
-.insight-block.info {
+.insight-card.info {
     color: var(--transfer-color);
     background-color: var(--transfer-bg);
     border: 1px solid var(--transfer-border);
 }
 
-.insight-block.success {
+.insight-card.success {
     color: var(--on-track-color);
     background-color: var(--on-track-bg);
     border: 1px solid var(--on-track-border);
 }
 
-.insight-block.warning {
+.insight-card.warning {
     color: var(--at-risk-color);
     background-color: var(--at-risk-bg);
     border: 1px solid var(--at-risk-border);
 }
 
-.insight-block.critical {
+.insight-card.critical {
     color: var(--exceeded-color);
     background-color: var(--exceeded-bg);
     border: 1px solid var(--exceeded-border);
 }
 
-.insight-label {
-    display: block;
+.insight-type-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
     width: max-content;
     padding: 2px 10px;
     font-size: 0.8rem;
@@ -439,15 +456,6 @@ a {
     line-height: 1.2;
 }
 
-.insight-row {
-    width: 250px;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-}
-
 .insights-view-all-link,
 .top-categories-card a {
     color: var(--links);
@@ -484,15 +492,16 @@ a {
 }
 
 .card-header-sub {
+    width: 100%;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: space-between;
+    gap: 0;
 }
 
-.card-header p {
-    width: 100%;
-    font-size: 1rem;
-    color: var(--text-muted);
+.card-header .budget-sub-text {
+    font-size: 16px;
+    color: var(--text-primary);
 }
 
 .budget-heading,
@@ -504,13 +513,14 @@ a {
     font-weight: 500;
 }
 
-.card-header-sub .date-display {
+#date-display {
     font-size: 0.9rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    color: var(--on-track-color);
-    background-color: var(--on-track-bg);
-    border: 1px solid var(--on-track-border);
+    font-weight: 500;
+    text-align: center;
+    padding: 3px 8px;
+    width: max-content;
+    color: var(--text-contrast);
+    background-color: var(--success);
     border-radius: 50px;
 }
 
@@ -541,13 +551,6 @@ a {
 
 .budget-metrics-card h3 {
     font-size: 2rem;
-}
-
-.budget-metrics-card small,
-.budget-metrics-card small span {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text-primary);
 }
 
 .budget-progress-wrapper {
@@ -676,6 +679,7 @@ a {
 .empty-transaction-state {
     width: 100%;
     font-size: 16px;
+    padding: 28px 16px;
     text-align: center;
     color: var(--text-muted);
 }
