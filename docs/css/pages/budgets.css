@@ -617,6 +617,7 @@ input[type="date"] {
     text-align: left;
 }
 
+/* zebra striping or alternating row colors */
 .table-body tr:nth-child(odd) {
     background-color: var(--odd-row-bg);
 }
