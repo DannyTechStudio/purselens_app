@@ -116,6 +116,7 @@ a {
     text-align: left;
 }
 
+/* Zebra striping or alternating row colors */
 .table-body tr:nth-child(odd) {
     background-color: var(--odd-row-bg);
 }
@@ -153,7 +154,6 @@ a {
 
 .transaction-row:hover {
     background-color: var(--surface);
-    background-color: red;
     box-shadow:
         inset 0 0 0 var(--border),
         inset 0 1px 1px var(--border),
