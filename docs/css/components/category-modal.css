@@ -253,13 +253,13 @@ body {
     justify-content: flex-end;
 }
 
-#word-counter {
+.word-counter {
     font-size: 14px;
-    color: var(--text-muted, #777);
+    color: var(--text-primary, #172554);
     transition: color 0.2s ease;
 }
 
-#word-counter.limit-reached {
+.word-counter.limit-reached {
     color: var(--expense, #C62828);
 }
 
@@ -429,9 +429,9 @@ body {
 ========================================= */
 
 .category-type-card-wrapper {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     align-items: flex-start;
-    justify-content: space-between;
     gap: 1rem;
 }
 
@@ -471,6 +471,18 @@ body {
     margin: 10px 0;
     font-size: 14px;
     line-height: 1.2;
+}
+
+.transfer-category-card {
+    background: var(--transfer-bg);
+}
+
+.transfer-category-card h4 {
+    color: var(--transfer-color);
+}
+
+.transfer-category-card .category-type-card-heading svg {
+    background: var(--transfer-color);
 }
 
 .income-category-card {
