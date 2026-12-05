@@ -203,7 +203,7 @@ body {
 }
 
 .page-header .header-text p {
-    color: var(--text-muted);
+    color: var(--text-primary);
 }
 
 .table-footer {
@@ -605,35 +605,69 @@ input[type="date"] {
     margin-top: 1rem;
 }
 
-.insight-block {
-    width: 100%;
-    padding: 10px 12px 10px 8px;
+.insight-card {
+    padding: 10px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-    border-radius: 12px;
+    align-items: flex;
+    gap: 0.8rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background-color: var(--bg);
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
 }
 
-.insight-block.info {
+.insight-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.insight-card .insight-heading {
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: capitalize;
+}
+
+.insight-card .insight-message {
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.insight-type-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 2px 5px;
+    width: max-content;
+    border-radius: 50px;
+}
+
+.insight-type-wrap span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.info-type {
     color: var(--transfer-color);
     background-color: var(--transfer-bg);
     border: 1px solid var(--transfer-border);
 }
 
-.insight-block.success {
+.success-type {
     color: var(--on-track-color);
     background-color: var(--on-track-bg);
     border: 1px solid var(--on-track-border);
 }
 
-.insight-block.warning {
+.warning-type {
     color: var(--at-risk-color);
     background-color: var(--at-risk-bg);
     border: 1px solid var(--at-risk-border);
 }
 
-.insight-block.critical {
+.critical-type {
     color: var(--exceeded-color);
     background-color: var(--exceeded-bg);
     border: 1px solid var(--exceeded-border);
@@ -676,7 +710,7 @@ input[type="date"] {
     border: 1px solid var(--exceeded-border);
 }
 
-.insight-block .insight-heading {
+.insight-card .insight-heading {
     font-weight: 700;
     font-size: 16px;
     text-transform: capitalize;
