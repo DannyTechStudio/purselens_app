@@ -46,6 +46,10 @@
     --footer-link-color: #171754c5;
     --footer-link-color-hover: #3e3efd;
 
+    /* Tables */
+    --odd-row-bg: #92a5b71a;
+    --even-row-bg: #fefefe;
+
     /* Financial semantics */
     --income: #0077ff;
     --expense: #ef4444;
