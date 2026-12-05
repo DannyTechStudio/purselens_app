@@ -258,8 +258,9 @@ body {
     gap: 20px;
 }
 
-.budget-perf-card-wrapper.empty-state {
+.empty-state {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
 }
@@ -288,17 +289,18 @@ body {
     padding: 0;
 }
 
-.cat-wrapper {
+.category-title-wrapper .cat-wrapper {
     display: flex;
     align-items: center;
     gap: 0.21rem;
 }
 
-.cat-wrapper span {
+.category-title-wrapper .cat-wrapper span {
     font-size: 16px;
+    color: var(--text-primary);
 }
 
-.card-title-wrapper h3 {
+.category-title-wrapper h3 {
     width: 100%;
     font-size: 1.3rem;
     line-height: 1;
@@ -443,8 +445,8 @@ body {
 }
 
 .faded {
-    font-size: 16px;
-    color: var(--text-muted);
+    font-size: 14px;
+    color: var(--text-primary);
 }
 
 .not-faded {
@@ -610,10 +612,17 @@ input[type="date"] {
 
 .budgets-table {
     width: 100%;
-    border-collapse: collapse;
     border-collapse: separate;
     border-spacing: 0;
     text-align: left;
+}
+
+.table-body tr:nth-child(odd) {
+    background-color: var(--odd-row-bg);
+}
+
+.table-body tr:nth-child(even) {
+    background-color: var(--even-row-bg);
 }
 
 .budgets-table th {
