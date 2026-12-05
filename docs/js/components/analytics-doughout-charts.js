@@ -1,3 +1,7 @@
+import { apiGet } from "../api/apiClient.js";
+
+
+
 document.addEventListener("DOMContentLoaded", () => {
     const doughnutChart = document.getElementById("doughnut-chart");
     const categoryList = document.getElementById("category-list");
@@ -29,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ctx.textBaseline = "middle";
 
             // Total spending label
-            ctx.font = "12px Arial";
+            ctx.font = "12px Nunito";
             ctx.fillStyle = "#9aa0a6";
 
             ctx.fillText(
@@ -52,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             // Period label
-            ctx.font = "12px Arial";
+            ctx.font = "12px Nunito";
             ctx.fillStyle = "#292b51";
 
             const maxWidth = 150;
@@ -188,7 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     radius: "100%",
 
-                    cutout: "80%",
+                    cutout: "75%",
 
                     plugins: {
                         legend: {
