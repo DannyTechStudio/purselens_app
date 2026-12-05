@@ -464,13 +464,13 @@ body.modal-open {
     justify-content: flex-end;
 }
 
-#word-counter {
+.word-counter {
     font-size: 14px;
-    color: var(--text-muted, #777);
+    color: var(--text-primary, #172554);
     transition: color 0.2s ease;
 }
 
-#word-counter.limit-reached {
+.word-counter.limit-reached {
     color: var(--expense, #C62828);
 }
 
