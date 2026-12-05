@@ -1,3 +1,10 @@
+/*-------------------------------------------------------
+        GLOBAL IMPORTS
+-------------------------------------------------------*/
+import { apiGet, } from "../api/apiClient.js";
+
+
+
 document.addEventListener('DOMContentLoaded', () => {
     
     async function loadChartData() {
