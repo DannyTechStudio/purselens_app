@@ -1,3 +1,7 @@
+import { API_BASE_URL, apiGet } from "../api/apiClient.js";
+
+
+
 document.addEventListener("DOMContentLoaded", () => {
     
     const budgetPerfCardWrapper = document.querySelector(".budget-perf-card-wrapper");
@@ -87,28 +91,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
             budgetPerfCardWrapper.classList.add("empty-state");
 
-            budgetPerfPagPrevBtn.style.disabled = true;
-            budgetPerfPagPrevBtn.style.cursor = budgetPerfPagPrevBtn.disabled
-            ? "not-allowed"
-            : "pointer";
-            
-            budgetPerfPagPrevBtn.style.disabled = true;
-            budgetPerfPagNextBtn.style.cursor = budgetPerfPagNextBtn.disabled
-                ? "not-allowed"
-                : "pointer";
-
             return;
         }
 
-        
         budgetPerformances.forEach(performance => {
-            
+                
             const budgetPerfCard = document.createElement("div");
-            
+                
             const cardTitleWrapper = document.createElement("div");
-            
+                
             const catWrapper = document.createElement("div");
-            
+                
             const cardTitle = document.createElement("h3");
             cardTitle.textContent = performance.budget_title;
 
@@ -118,38 +111,38 @@ document.addEventListener("DOMContentLoaded", () => {
                 budgetStatus.textContent = ("● On track");
                 budgetStatus.classList.add("on-track");
             }
-            
+                
             if (performance.status === "at_risk") {
                 budgetStatus.textContent = ("● At risk");
                 budgetStatus.classList.add("at-risk");
             }
-            
+                
             if (performance.status === "exceeded") {
                 budgetStatus.textContent = ("● Exceeded");
                 budgetStatus.classList.add("exceeded");
             }
-            
+                
             const catTitleWrapper = document.createElement("div");
             const catNameSupText = document.createElement("span");
-            
+                
             const catNameVal = document.createElement("span");
             catNameVal.textContent = performance.category_name
-                
+                    
             const progWrapper = document.createElement("div");
-            
+                
             const spentAmtWrapper = document.createElement("div");
-            
+                
             const spentWrapper = document.createElement("div");
-            
+                
             const spentVal = document.createElement("span");
             spentVal.textContent = `$${performance.spent}`;
 
             const spentValSupText = document.createElement("span");
             spentValSupText.textContent = "spent"
-            
+                
             const totalWrapper = document.createElement("div");
             const totalValSupText = document.createElement("span");
-            
+                
             const totalVal = document.createElement("span");
             totalVal.textContent = `$${performance.budget_amount}`;
 
@@ -160,23 +153,23 @@ document.addEventListener("DOMContentLoaded", () => {
             if (performance.status === "on_track") {
                 progressBar.classList.add("on-track");
             }
-            
+                
             if (performance.status === "at_risk") {
                 progressBar.classList.add("at-risk");
             }
-            
+                
             if (performance.status === "exceeded") {
                 progressBar.classList.add("exceeded");
             }
-            
+                
             const spentAmtWrapper2 = document.createElement("div");
-            
+                
             progressBar.classList.add("on-track");
 
             const remainWrapper = document.createElement("div");
-            
+                
             const remainVal = document.createElement("span");
-            
+                
             const remainValSupText = document.createElement("span");
 
             if (Number(performance.spent) < Number(performance.budget_amount)) {
@@ -187,27 +180,27 @@ document.addEventListener("DOMContentLoaded", () => {
                 const overBudgetAmt = performance.spent - performance.budget_amount;
                 remainVal.textContent = `$${(overBudgetAmt).toFixed(2)} over budget`;
             }
-            
+                
             if (Number(performance.spent) === Number(performance.budget_amount)) {
                 remainVal.textContent = `$${performance.remaining} budget limit reached`;
             }
 
             const percentWrapper = document.createElement("div");
-            
+                
             const percentVal = document.createElement("span");
             percentVal.textContent = `${Number(performance.utilization).toFixed(1)}%`;
 
             const percentValSupText = document.createElement("span");
-            
+                
             const cardFooter = document.createElement("div");
-            
+                
             const periodTypeVal = document.createElement("span");
             periodTypeVal.textContent = performance.period.period_type;
 
             const formattedDates = formatDate(
                 performance.period.start_date, performance.period.end_date
             );
-            
+                
             const durationVal = document.createElement("span");
             durationVal.textContent = formattedDates;
 
@@ -216,11 +209,11 @@ document.addEventListener("DOMContentLoaded", () => {
             catWrapper.append(catNameSupText, catNameVal);
 
             progWrapper.append(spentAmtWrapper, progressBar, spentAmtWrapper2);
-            
+                
             spentAmtWrapper.append(spentWrapper, totalWrapper);
             spentWrapper.append(spentVal, spentValSupText);
             totalWrapper.append(totalValSupText, totalVal);
-            
+                
             spentAmtWrapper2.append(remainWrapper, percentWrapper);
             remainWrapper.append(remainVal, remainValSupText);
             percentWrapper.append(percentValSupText, percentVal);
@@ -236,12 +229,12 @@ document.addEventListener("DOMContentLoaded", () => {
             budgetPerfCardWrapper.append(budgetPerfCard);
 
             budgetPerfCard.classList.add("budget-perf-card");
-            
+                
             cardTitleWrapper.classList.add("card-title-wrapper");
-            
+                
             catWrapper.classList.add("cat-wrapper");
             cardTitle.id = "budget-title";
-            
+                
             budgetStatus.classList.add("budget-status");
             budgetStatus.id = "budget-status";
 
@@ -250,31 +243,31 @@ document.addEventListener("DOMContentLoaded", () => {
             catNameSupText.innerText = "Category: ";
             catNameVal.classList.add("faded");
             catNameVal.id = "category-name";
-            
+                
             progWrapper.classList.add("progress-wrapper");
-            
+                
             spentAmtWrapper.classList.add("spent-amount-wrapper");
-            
+                
             spentWrapper.classList.add("spent-wrapper");
             spentVal.classList.add("not-faded");
             spentVal.id = "spent-value";
             spentValSupText.classList.add("faded");
-            
+                
             totalWrapper.classList.add("total-wrapper");
             totalValSupText.classList.add("faded");
             totalValSupText.innerText = "of";
             totalVal.classList.add("not-faded");
             totalVal.id = "total-value";
-            
+                
             progressBar.id = "utilization-progress";
-            
+                
             spentAmtWrapper2.classList.add("spent-amount-wrapper");
-            
+                
             remainWrapper.classList.add("remain-wrapper");
             remainVal.classList.add("not-faded");
             remainVal.id = "remaining";
             remainValSupText.classList.add("faded");
-            
+                
             percentWrapper.classList.add("remain-wrapper");
             percentVal.classList.add("not-faded");
             percentVal.id = "util-percent";
@@ -284,23 +277,24 @@ document.addEventListener("DOMContentLoaded", () => {
                 remainVal.classList.add("on-track-text");
                 percentVal.classList.add("on-track-text");
             }
-            
+                
             if (performance.status === "at_risk") {
                 remainVal.classList.add("at-risk-text");
                 percentVal.classList.add("at-risk-text");
             }
-            
+                
             if (performance.status === "exceeded") {
                 remainVal.classList.add("exceeded-text");
                 percentVal.classList.add("exceeded-text");
             }
-            
+                
             cardFooter.classList.add("card-footer");
             periodTypeVal.classList.add("faded");
             periodTypeVal.style.textTransform = "capitalize";
             durationVal.classList.add("faded");
 
         });
+        
     }
 
 
