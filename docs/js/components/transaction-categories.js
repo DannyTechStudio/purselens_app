@@ -14,7 +14,7 @@ const transactionCatSelect = document.getElementById("transaction-cat-select");
 
 
 /*-------------------------------------------------------
-        RENDERING TRANSACTION CATEGORIES
+        FETCH CATEGORIES FOR  TRANSACTION CREATION
 -------------------------------------------------------*/
 export async function fetchTransCategories() {
     try {
