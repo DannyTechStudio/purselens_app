@@ -1,77 +1,92 @@
-document.addEventListener("DOMContentLoaded", () => {
+/*-------------------------------------------------------
+        GLOBAL IMPORTS
+-------------------------------------------------------*/
+import { apiGet } from "../api/apiClient.js";
 
-    const msgDisplay = document.querySelector('.message-display');
-    const transCatFilterSelect = document.getElementById("category-filter-select");
-    const transactionCatSelect = document.getElementById("transaction-cat-select");
+
+/*-------------------------------------------------------
+        DOM ELEMENTS
+-------------------------------------------------------*/
+const msgDisplay = document.querySelector('.message-display');
+const transCatFilterSelect = document.getElementById("category-filter-select");
+const transactionCatSelect = document.getElementById("transaction-cat-select");
 
 
-    /*-------------------------------------------------------
-            RENDER TRANSACTION CATEGORIES
-    -------------------------------------------------------*/
-    function renderTranscategoryData(data) {
-        const categories = data;
 
-        if (!categories || categories.length === 0) {
-            transCatFilterSelect.innerHTML = `
-                <option value="">No categories available</option>
-            `;
-                
-            transactionCatSelect.innerHTML = `
-                <option value="" selected disabled>Select a category</option>
-                <option value="">No categories available.</option>
-            `;
-            return;
-        }
-
-        categories.forEach(category => {
-            const selectOption = document.createElement('option');
-
-            selectOption.value = category.id;
-            selectOption.textContent = category.name;
-            
-            transCatFilterSelect.append(
-                selectOption,
-            );
-            
-        });
+/*-------------------------------------------------------
+        RENDERING TRANSACTION CATEGORIES
+-------------------------------------------------------*/
+export async function fetchTransCategories() {
+    try {
+        const response = await apiGet('/categories/');
         
+        return response.data.results;
         
-        categories.forEach(category => {
-            const selectOption = document.createElement('option');
+    } catch (e) {
+        console.error(e.message);
+        
+        msgDisplay.textContent = e.message;
+        msgDisplay.classList.add('error');
+        msgDisplay.style.display = "flex";
+        
+        setTimeout(() => {
+
+            msgDisplay.textContent = "";
+            msgDisplay.classList.remove('error');
+            msgDisplay.style.display = "none";
+
+        }, 3000);
+    }
+}
+
+
+
+/*-------------------------------------------------------
+        RENDER TRANSACTION CATEGORIES
+-------------------------------------------------------*/
+export function renderTransCategoryData(categories, selectElement) {
+    if (!selectElement) return;
+
+    selectElement.innerHTML = `
+        <option value="" selected disabled>Select a category</option>
+    `;
+
+    if (!categories || categories.length === 0) {
+        
+        selectElement.innerHTML = `
+            <option value="" selected disabled>Select a category</option>
+            <option value="">No categories available.</option>
+        `;
+
+        return;
+    }
+
+    categories.forEach(category => {
+        const selectOption = document.createElement('option');
+        
+        selectOption.value = category.id;
+        selectOption.textContent = category.name;
+        
+        selectElement.append(
+            selectOption,
+        );
+        
+    });
     
-            selectOption.value = category.id;
-            selectOption.textContent = category.name;
-            
-            transactionCatSelect.append(
-                selectOption,
-            );
-        });
-    }
+}
 
-    /*-------------------------------------------------------
-            RENDERING TRANSACTION CATEGORIES
-    -------------------------------------------------------*/
-    async function loadTransCategories() {
-        try {
 
-            const response = await apiGet('/categories/');
-            renderTranscategoryData(response.data.results);
 
-        } catch (e) {
-            console.error(e.message);
-
-            msgDisplay.textContent = e.message;
-            msgDisplay.classList.add('error');
-            msgDisplay.style.display = "flex";
-            
-            setTimeout(() => {
-                msgDisplay.textContent = "";
-                msgDisplay.classList.remove('error');
-                msgDisplay.style.display = "none";
-            }, 3000);
-        }
-    }
-
-    loadTransCategories();
-
+/*-------------------------------------------------------
+        IMPLEMENT FUNCTIONALITY ON PAGE LOAD
+-------------------------------------------------------*/
+document.addEventListener("DOMContentLoaded", async() => {
+    
+    const categories = await fetchTransCategories();
+    
+    renderTransCategoryData(categories, transCatFilterSelect);
+    
+    renderTransCategoryData(categories, transactionCatSelect);
+    
 });
+
