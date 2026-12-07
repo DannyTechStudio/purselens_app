@@ -1,4 +1,13 @@
-async function register(userData) {
+// import { apiPost } from "../apiClient.js";
+import { apiPost } from "./apiClient.js";
+
+
+
+/*-----------------------------------------------------
+        REGISTER USER
+-----------------------------------------------------*/
+export async function register(userData) {
+    
     return apiPost(
         "/auth/register/",
         userData
@@ -6,7 +15,12 @@ async function register(userData) {
 }
 
 
-async function login(email, password) {
+
+/*-----------------------------------------------------
+        LOGIN USER
+-----------------------------------------------------*/
+export async function login(email, password) {
+    
     return apiPost(
         "/auth/login/",
         {
@@ -17,29 +31,43 @@ async function login(email, password) {
 }
 
 
-async function verifyEmail(token) {
+
+/*-----------------------------------------------------
+        VERIFY EMAIL
+-----------------------------------------------------*/
+export async function verifyEmail(token) {
+  
     return apiPost(
         "/auth/verify-email/",
         {
             token
         }
-    )
+    );
 }
 
 
-async function resendVerificationEmail(email) {
+
+/*-----------------------------------------------------
+        RESEND VERIFICATION EMAIL
+-----------------------------------------------------*/
+export async function resendVerificationEmail(email) {
+  
     return apiPost(
         "/auth/resend-verification/",
         {
             email
         }
-    )
-} 
+    );
+}
 
 
-async function logout() {
+
+/*-----------------------------------------------------
+        LOGOUT USER
+-----------------------------------------------------*/
+export async function logout() {
+    
     return apiPost(
         "/auth/logout/"
     );
 }
-
