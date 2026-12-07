@@ -1,6 +1,8 @@
+import { loadCategories } from "../pages/categories.js";
+
+
 document.addEventListener("DOMContentLoaded", () => {
 
-    const msgDisplay = document.querySelector(".message-display");
     const filterForm = document.getElementById("filter-form");
 
     
@@ -36,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const endpoint = queryString ? `/categories/?${queryString}` : '/categories/';
 
-        await window.loadCats(endpoint);
+        await loadCategories(endpoint);
 
     });
 
@@ -49,7 +51,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         setTimeout(() => {
 
-            window.loadCats('/categories/');
+            loadCategories('/categories/');
+
         }, 0);
 
     });
