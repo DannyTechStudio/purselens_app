@@ -1,10 +1,21 @@
+import { register } from "../api/authApi.js";
+
+
 document.addEventListener("DOMContentLoaded", async () => {
     
     // DOM Elements
     const form = document.getElementById("signup-form");
+    
     const submitBtn = document.getElementById("submit-btn");
+    
     const submitBtnText = document.querySelector(".text-span");
+    
     const loader = document.querySelector(".loader");
+
+    const passwordToggleBtn = document.getElementById("password-toggle-btn");
+
+    const passwordInput = document.getElementById("password-input");
+    
     const messageOutput = document.querySelector(".message-output");
     
 
@@ -17,8 +28,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // Form Elements
         const firstName = document.getElementById("first-name").value.trim();
+        
         const lastName = document.getElementById("last-name").value.trim();
+        
         const email = document.getElementById("email-input").value.trim();
+        
         const password = document.getElementById("password-input").value;
 
         if (!firstName || !lastName || !email || !password) {
@@ -46,8 +60,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                 password: password,
             });
 
-            console.log("Registration successful:", response);
-
             messageOutput.textContent = response.message;
             messageOutput.style.display = "flex";
             messageOutput.classList.add("success");
@@ -72,7 +84,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             messageOutput.textContent = `${error}`;
             messageOutput.style.display = "flex",
-            messageOutput.classList.add("error"); 
+            messageOutput.classList.add("error");
             
             handleRegistrationError(error);
             
@@ -192,28 +204,26 @@ document.addEventListener("DOMContentLoaded", async () => {
         );
     }
     
+    
+    // Toggle Password
+    passwordToggleBtn.addEventListener("click", () => {
+        
+        passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+        
+        const isVisible = passwordInput.type === 'text';
+
+        const label = isVisible ? 'Hide password' : 'Show password';
+
+        passwordToggleBtn.setAttribute('aria-pressed', String(isVisible));
+        passwordToggleBtn.setAttribute('aria-label', label);
+        passwordToggleBtn.setAttribute('title', label);
+        
+        passwordInput.focus();
+        
+    });
+    
+    
 });
-
-
-
-// Toggle Password
-function togglePassword(btn) {
-    
-    const input = btn.closest('.input-wrapper').querySelector('input');
-    
-    input.type = input.type === 'password' ? 'text' : 'password';
-    
-    const isVisible = input.type === 'text';
-
-    const label = isVisible ? 'Hide password' : 'Show password';
-
-    btn.setAttribute('aria-pressed', String(isVisible));
-    btn.setAttribute('aria-label', label);
-    btn.setAttribute('title', label);
-    
-    input.focus();
-
-}
 
 
 
