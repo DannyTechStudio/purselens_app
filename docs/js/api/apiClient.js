@@ -2,7 +2,10 @@
         API BASE URL
 -----------------------------------------------------*/
 // const API_BASE_URL = "http://localhost:8000/api";
-const API_BASE_URL = "http://127.0.0.1:8000/api";
+export const API_BASE_URL = "http://127.0.0.1:8000/api";
+
+// const LOGIN_URL = "pages/auth/login.html";
+const LOGIN_URL = "../../pages/auth/login.html";
 
 
 //  Obtaining Token
@@ -18,7 +21,7 @@ function getCsrfToken() {
 }
 
 
-async function ensureCsrfToken() {
+export async function ensureCsrfToken() {
     let csrfToken = getCsrfToken();
 
     if (csrfToken) {
@@ -47,7 +50,7 @@ async function ensureCsrfToken() {
 }
 
 
-async function apiRequest(endpoint, options = {}) {
+export async function apiRequest(endpoint, options = {}) {
 
     const method = (options.method || "GET").toUpperCase();
 
@@ -92,7 +95,9 @@ async function apiRequest(endpoint, options = {}) {
         Access Token expired.
         Try to refresh the session and retry the original request
     -------------------------------------------------------------------*/
-    if (response.status === 401) {
+    const isAuthEndpoint = endpoint.startsWith('/auth/');
+    
+    if (response.status === 401 && !isAuthEndpoint) {
         try {
 
             // Refresh both access & refresh tokens
@@ -111,20 +116,21 @@ async function apiRequest(endpoint, options = {}) {
             }
 
             // Retry the original request once
-            response = await fetch(`${API_BASE_URL}${endpoint}`, {
+            response = await fetch(url, {
                 ...options,
                 method,
                 credentials: "include",
-                retryHeaders
+                headers: retryHeaders
             });
             
         } catch (error) {
 
-            // Refresh token expired/invalid too
+            // Refresh token expired/invalid
             // Redirect to login page
             redirectToLogin();
 
-            return;
+            throw new Error("Your session has expired. Please log in again.");
+
         }
     }
 
@@ -157,7 +163,7 @@ async function apiRequest(endpoint, options = {}) {
 }
 
 
-async function apiGet(endpoint, options = {}) {
+export async function apiGet(endpoint, options = {}) {
     
     return apiRequest(endpoint, {
         ...options,
@@ -166,7 +172,7 @@ async function apiGet(endpoint, options = {}) {
 }
 
 
-async function apiPost(endpoint, body = null, options = {}) {
+export async function apiPost(endpoint, body = null, options = {}) {
     
     return apiRequest(endpoint, {
         ...options,
@@ -178,7 +184,7 @@ async function apiPost(endpoint, body = null, options = {}) {
 }
 
 
-async function apiPut(endpoint, body, options = {}) {
+export async function apiPut(endpoint, body, options = {}) {
     
     return apiRequest(endpoint, {
         ...options,
@@ -188,7 +194,7 @@ async function apiPut(endpoint, body, options = {}) {
 }
 
 
-async function apiPatch(endpoint, body, options = {}) {
+export async function apiPatch(endpoint, body, options = {}) {
     
     return apiRequest(endpoint, {
         ...options,
@@ -198,7 +204,7 @@ async function apiPatch(endpoint, body, options = {}) {
 }
 
 
-async function apiDelete(endpoint, options = {}) {
+export async function apiDelete(endpoint, options = {}) {
     
     return apiRequest(endpoint, {
         ...options,
@@ -213,13 +219,13 @@ function redirectToLogin() {
         window.location.href
     );
 
-    window.location.href = "../../pages/auth/login.html";
+    window.location.href = LOGIN_URL;
 }
 
 
 let refreshPromise = null;
 
-async function refreshAccessToken() {
+export async function refreshAccessToken() {
 
     if (!refreshPromise) {
 
