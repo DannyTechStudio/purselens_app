@@ -447,7 +447,7 @@ class AnalyticsService:
                     {
                         "type": "info",
                         "title": "No Financial Activity",
-                        "message": "No transaction(income or expenses) have been recorded for this period. Start tracking your transactions to receive financial insights."
+                        "message": "No transactions yet. Start tracking to unlock financial insights."
                     }
                 )
     
