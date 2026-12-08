@@ -1,3 +1,6 @@
+import { API_BASE_URL, apiGet } from "../api/apiClient.js";
+
+
 document.addEventListener('DOMContentLoaded', () => {
     const budgetMap = new Map();
 
