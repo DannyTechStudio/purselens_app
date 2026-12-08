@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     const descriptionInput = document.getElementById("description-input");
-    const descriptionWordCounter = document.getElementById("word-counter");
+    const descriptionWordCounter = document.querySelector(".word-counter");
     
     const MAX_DESCRIPTION_WORDS = 10;
     
@@ -49,7 +49,6 @@ document.addEventListener("DOMContentLoaded", () => {
     
     
     descriptionInput.addEventListener("input", updateDescriptionCounter);
-    // descriptionInput.addEventListener("input", updateDescriptionCounter());
     
     // Initialize the counter
     updateDescriptionCounter();
