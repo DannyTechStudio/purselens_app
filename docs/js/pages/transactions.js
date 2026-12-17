@@ -209,7 +209,6 @@ export function renderTransactionsData(data) {
 transactionTableBody.addEventListener("click", (event) => {
 
     const editBtn = event.target.closest(".trans-edit-btn");
-    console.log(editBtn.dataset.transactionId);
 
     if (!editBtn) return;
 
