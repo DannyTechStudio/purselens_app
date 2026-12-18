@@ -195,7 +195,7 @@ class TransactionService:
             raise ValueError("Future transaction not allowed.")
 
         if next_due_date and next_due_date < today:
-            raise ValueError("Invalid due date.")
+            raise ValueError("Invalid next due date.")
 
     @staticmethod
     def list_user_transactions(user, filters: dict = None):
